@@ -1,13 +1,11 @@
 <details> <summary> <b>luci-theme-carbon new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/mrjoechen/luci-theme-carbon/compare/61d1fd0947714cf2f64031d288fecd98d488a357...2554e848ea5a6f6baa24945f425870ca2d3df328)  
+#### [:mega: Full Changelog. ](https://github.com/mrjoechen/luci-theme-carbon/compare/2554e848ea5a6f6baa24945f425870ca2d3df328...396ba761ecd412474f9c46a3c6e224737f7e9dae)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-2554e84|mrjoechen|Fri Dec 4 18:15:47 2026 +0800|test: click the toolbar title to dismiss the language menu
-a6059e8|mrjoechen|Fri Dec 4 18:04:55 2026 +0800|test: recover OpenWrt 23.05 opkg dependencies from the archive
-54cd84a|mrjoechen|Fri Dec 4 17:42:57 2026 +0800|chore: release v1.2.2
-ee17b6c|mrjoechen|Wed Dec 2 18:03:16 2026 +0800|fix: use the Carbon icon for unmapped plugin menus
-88adf47|Joe Chen|Wed Dec 2 15:54:22 2026 +0800|Add star history section to README
+396ba76|mrjoechen|Mon Dec 7 12:59:21 2026 +0800|Merge remote-tracking branch 'origin/main'
+45c57a1|mrjoechen|Mon Dec 7 12:55:30 2026 +0800|fix: support tagged apk world dependencies in offline installs
+876bd6e|pupuking|Mon Dec 7 12:47:20 2026 +0800|fix(topology): do not count lease-only devices as clients (#30)
 </details>
