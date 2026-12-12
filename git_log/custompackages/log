@@ -19,5 +19,5 @@ luci-app-ddns-go:7092e6de6ad9fe3f7d327f70468dfd19e00d6f0e
 openwrt-smartdns:4be700dc3366275605a2a1996865d83ea9bb9a18
 luci-app-smartdns:8f0c70281189fbdc1cd102bc134c1f6cac3a4640
 luci-theme-7dollar:a6f3414b5fb639b03653b6f2871c360ede6a5dfa
-luci-theme-vantage:982c3d487d71ac749015230035dbce679856bc2a
+luci-theme-vantage:cdff4c4a038d03c3e336f8fc3260d11eebd4cef8
 luci-theme-carbon:a65c3a75c9db68d7dabb62a1e9b34a0fb730e846

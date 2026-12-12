@@ -1,16 +1,16 @@
 <details> <summary> <b>luci-theme-vantage new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/anothaDev/luci-theme-vantage/compare/ad03ef833f2b2c9c449d4aee4c108980fd33bed0...982c3d487d71ac749015230035dbce679856bc2a)  
+#### [:mega: Full Changelog. ](https://github.com/anothaDev/luci-theme-vantage/compare/982c3d487d71ac749015230035dbce679856bc2a...cdff4c4a038d03c3e336f8fc3260d11eebd4cef8)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-982c3d4|anothaDev|Fri Dec 11 14:55:18 2026 +0100|1.3.4 batch: access points in a row, Top talkers, VLAN filter, UPnP tile, dashboard modules (#231)
-26491ce|anothaDev|Tue Dec 8 20:30:41 2026 +0100|Release manifest for v1.3.3 (#227)
-10ce03d|anothaDev|Tue Dec 8 20:16:23 2026 +0100|Release 1.3.3: Text size, iStoreOS palettes, this device's addresses, vendor-driver clients, fixes (#222)
-933c627|anothaDev|Tue Dec 8 12:29:17 2026 +0100|Text sizes follow the browser's font size setting (#208) (#212)
-7d29dc3|anothaDev|Tue Dec 8 11:31:13 2026 +0100|Release manifest for v1.3.2 (#211)
-b02b435|anothaDev|Tue Dec 8 11:11:30 2026 +0100|Release 1.3.2: fixes from the release review, and the version (#210)
-9988faf|Avi|Tue Dec 8 14:01:42 2026 +0530|Solid top and bottom bars on iPhones and iPads, for Safari 26's own bars (#199)
-c17fd6b|anothaDev|Mon Dec 7 12:03:23 2026 +0100|1.3.2 batch: Top talkers with paired access points' clients (#204), table headers in an app's own scroller (#206), UPnP tile on an error reply (#205) (#207)
+cdff4c4|anothaDev|Sat Dec 12 14:37:55 2026 +0200|README: add Release and CI badges and Discussions navigation link (#257)
+bef61a5|anothaDev|Sat Dec 12 12:24:45 2026 +0100|Release manifest for v1.3.5 (#255)
+a537144|anothaDev|Sat Dec 12 12:10:07 2026 +0100|Release 1.3.5: bump package versions and date changelog (#254)
+47a2b48|anothaDev|Sat Dec 12 11:58:50 2026 +0100|1.3.5 batch: incomplete-read presence, exact path scope, drawer/a11y, polling and publishing fixes (#253)
+c909319|anothaDev|Sat Dec 12 10:21:47 2026 +0100|1.3.5 batch: MLO NOHT radio width and frequency fix, poll reductions (#252)
+b0f14f6|anothaDev|Fri Dec 11 16:00:29 2026 +0100|Release manifest for v1.3.4 (#246)
+806b170|anothaDev|Fri Dec 11 15:47:22 2026 +0100|Release 1.3.4: fixes from the release review, and the version (#245)
+1449de6|Avi|Fri Dec 11 20:05:45 2026 +0530|Wired hosts: keep a crowded bridge's dump for FDB_DUMP_S too (#244)
 </details>

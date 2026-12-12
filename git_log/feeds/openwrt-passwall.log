@@ -1,11 +1,10 @@
 <details> <summary> <b>openwrt-passwall new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall/compare/74103b6b1f790a7afa64f8bf4bcd0a4030e4df0e...799bda6099787b38b7978e959b98128ef2695978)  
+#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall/compare/799bda6099787b38b7978e959b98128ef2695978...743a3666d98ea072a5777a4202301511dbdb0d4f)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-799bda60|David Mandy|Thu Dec 10 23:14:07 2026 +0800|luci:  move LAN auto direct option to Forwarding Settings
-9024cd96|David Mandy|Thu Dec 10 20:32:54 2026 +0800|luci: add option to toggle LAN IP auto direct
-1eb5502b|lwbwrt|Tue Dec 8 21:44:36 2026 +0800|luci: migrate Xray mux settings to Multiplex
+743a3666|wybb|Sat Dec 12 17:50:35 2026 +0800|luci: Improve DNS dynamic nftset update performance (#4530)
+4c8de81e|lwb1978|Fri Dec 11 23:04:10 2026 +0800|luci: add maxRTT to Xray leastLoad balancer
 </details>
