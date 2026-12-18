@@ -17,7 +17,6 @@ else
     PATCHES_SRC_DIR="../OpenWrtAction"
 fi
 
-
 #------------------------------------------------------移植包------------------------------------------------------------
 # --- 拉取上游仓库 ---
 rm -rf temp_resp
@@ -83,16 +82,11 @@ inject_feed "https://github.com/openwrt/packages.git" "feeds/packages/lang" \
     "lang/golang" \
     "lang/rust"
 
-# ssrp需要的依赖包
-inject_feed "https://github.com/coolsnowwolf/packages.git" "feeds/packages/net" \
-    "net/3proxy"
-
 # inject_feed "https://github.com/openwrt/luci.git" "feeds/luci/modules" \
 #     "modules/luci-mod-dashboard"
 
 echo "🎉 移植完毕"
 #--------------------------------------------------------------end 移植包--------------------------------------------------------
-
 
 #-----------------------------------------------修改脚本------------------------------------------------------------
 
@@ -100,7 +94,7 @@ echo "🎉 移植完毕"
 rm -rf ./feeds/packages/net/open-app-filter
 
 # Modify default IP
-sed -i 's/192.168.1.1/10.10.0.253/g' package/base-files/files/bin/config_generate
+sed -i 's/192.168.1.1/192.168.89.2/g' package/base-files/files/bin/config_generate
 
 # fixed rust host build download llvm in ci error
 # sed -i 's/--set=llvm\.download-ci-llvm=true/--set=llvm.download-ci-llvm=false/' package/custom_overrides/rust/Makefile
@@ -113,7 +107,6 @@ cp -r $PATCHES_SRC_DIR/library/* ./dl/
 # inject world-50m.json to banip data
 mkdir -p ./feeds/luci/applications/luci-app-banip/htdocs/luci-static/resources/view/banip/
 cp -a $PATCHES_SRC_DIR/diy_script/custom_packages/banip/world-50m.json ./feeds/luci/applications/luci-app-banip/htdocs/luci-static/resources/view/banip/
-
 
 # --- Modify SSH Configuration (Dropbear -> 2222, OpenSSH -> 22) ---
 
@@ -168,6 +161,21 @@ EOF
 # 3. 赋予脚本执行权限
 chmod +x files/etc/uci-defaults/99-custom-ssh-config
 
+# --- 修改默认 LAN IP 为 192.168.89.2 ---
+cat << 'EOF' > files/etc/uci-defaults/99-set-lan-ip
+#!/bin/sh
+
+# 首次启动时将 LAN 口固定为 192.168.89.2
+uci -q set network.lan.ipaddr='192.168.89.2'
+uci -q set network.lan.netmask='255.255.255.0'
+uci -q commit network
+
+exit 0
+EOF
+
+chmod +x files/etc/uci-defaults/99-set-lan-ip
+# --- End 修改默认 LAN IP ---
+
 # --- End Modify SSH Configuration ---
 
 # --- Enable BBR ---
@@ -178,6 +186,5 @@ EOF
 # --- End BBR Configuration ---
 
 #------------------------------------------------end 修改脚本-------------------------------------------------------
-
 
 echo "DIY2 is complate!"
