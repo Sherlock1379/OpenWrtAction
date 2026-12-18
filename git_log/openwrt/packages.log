@@ -1,25 +1,24 @@
 <details> <summary> <b>packages new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/openwrt/packages/compare/9e2f5d8e57f12a79ca90cd40d38452047fcb4e40...5608f4d6ada6f431788e06d14422cd7956dc5ad0)  
+#### [:mega: Full Changelog. ](https://github.com/openwrt/packages/compare/5608f4d6ada6f431788e06d14422cd7956dc5ad0...e3f8990d8a89b99b74ec5e2d02b7c4ea7cf6a9bd)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-5608f4d6a|Josef Schlehofer|Mon Dec 14 20:40:05 2026 +0200|weechat: update to 4.10.6
-bcb94f0fb|Petr Štetiar|Tue Dec 15 08:08:44 2026 +0100|expat: update to 2.11.0
-00a427cf0|Andreas Redmer|Mon Nov 30 19:28:35 2026 +0100|expat: update to 2.8.5
-1b5b465b8|TeleostNaCl Dai|Sat Dec 5 11:56:20 2026 +0800|mosquitto: fix mosquitto package hash
-4cda710dd|Hector Espert|Tue Jun 2 10:31:03 2026 +0200|boinc: fix can't open /proc/stat
-99130d78e|Hector Espert|Sat May 23 22:35:07 2026 +0200|boinc: resolve openwrt release
-e4d7f9592|Bram Schellen|Sun Nov 29 11:59:34 2026 +0000|dawn: update to 2026-11-28
-3c02a6184|Nick Hainke|Wed Nov 11 03:58:43 2026 +0100|dawn: update to 2026-11-11
-40286ea39|Hannu Nyman|Sat Dec 12 21:15:29 2026 +0200|collectd: update to 5.12.1
-e78589569|Mikhail Gusarov|Sun Nov 1 14:24:10 2026 +0100|collectd: fix plugin configuration filenames
-fec7885c9|Mikhail Gusarov|Sat Dec 12 21:13:50 2026 +0200|collect: add missing configuration options to collectd df plugin config
-9f3561e94|Jo-Philipp Wich|Wed Dec 9 18:12:56 2026 +0100|treewide: remove myself as maintainer
-f4a2ee327|George Sapkin|Fri Dec 11 18:13:31 2026 +0200|treewide: bump Go packages to be rebuilt
-b850de63f|George Sapkin|Fri Dec 11 17:52:00 2026 +0200|golang: add package README
-d33fa56ad|George Sapkin|Thu Dec 10 15:38:33 2026 +0200|golang: add package release bump script
-
+e3f8990d8|Josef Schlehofer|Thu Dec 10 22:59:58 2026 +0200|ddns-scripts: check lookup_host and dns_server in the LuCI helper
+f65e2d10a|Florian Eckert|Fri Dec 11 08:55:10 2026 +0000|ddns-scripts: validate registered IP before assignment
+1cd9b4ae7|Hannu Nyman|Fri Dec 18 08:21:53 2026 +0200|nano: update to 9.4
+6d50ddb64|Josef Schlehofer|Fri Dec 18 08:20:44 2026 +0200|nano: add missing CONFLICTS between variants
+7b97c3fcc|Hannu Nyman|Fri Dec 18 08:20:34 2026 +0200|nano: enable uci syntax highlighting by default
+868c80ad0|Florian Maurer|Wed Dec 9 13:35:36 2026 +0100|uradvd: add adv_link_mtu and pref64 UCI options
+d1dbf45e0|Florian Maurer|Wed Dec 9 13:35:32 2026 +0100|uradvd: update to 2026-12-06
+8f06ff5bb|Josef Schlehofer|Fri Dec 11 03:01:50 2026 +0200|weechat: allow more relay ports
+13f9b0963|Alex Rybonka|Wed Dec 16 22:26:12 2026 +0100|cloudflared: update to 2026.12.1
+9d259e25e|Hannu Nyman|Thu Dec 17 18:43:53 2026 +0200|mosquitto: adjust to upstream re-release of 2.0.23
+794b31999|Chris Swan|Tue Dec 15 14:38:14 2026 +0000|csshnpd: bump to c1.2.3 release
+eea195a6e|Dirk Brenken|Wed Dec 16 21:21:14 2026 +0100|travelmate: fix per-uplink vpn setting in vpn handler
+f805a3b36|Niklas Thorild|Tue Dec 15 10:44:21 2026 +0100|telegraf: update to 1.41.0
+447b5bbc7|Chris Swan|Mon Dec 14 14:37:49 2026 +0000|csshnpd: bump to c1.2.2 release
+3ba957fc0|Hannu Nyman|Wed Dec 16 21:20:23 2026 +0200|collectd: update to 5.12.3
 
 </details>
