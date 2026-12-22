@@ -1,38 +1,27 @@
 #!/bin/bash
 
-source_code_platforms=(openwrt immortalwrt lede)
-
-source "$(dirname "${BASH_SOURCE[0]}")/config_path.sh"
+source_code_platforms=(openwrt immortalwrt)
 
 openwrt_value='{
   "REPO_URL": "https://github.com/openwrt/openwrt.git",
   "REPO_BRANCH": "openwrt-25.12",
+  "CONFIGS": "config/openwrt_config",
   "DIY_P1_SH": "diy_script/openwrt_diy/diy-part1.sh",
   "DIY_P2_SH": "diy_script/openwrt_diy/diy-part2.sh",
-  "DIY_P3_SH": "diy_script/openwrt_diy/diy-part3.sh",
-  "DIY_P4_SH": "diy_script/openwrt_diy/diy-part4.sh"
+  "DIY_P3_SH": "diy_script/openwrt_diy/diy-part3.sh"
 }'
 
 immortalwrt_value='{
   "REPO_URL": "https://github.com/immortalwrt/immortalwrt.git",
   "REPO_BRANCH": "openwrt-25.12",
+  "CONFIGS": "config/immortalwrt_config",
   "DIY_P1_SH": "diy_script/immortalwrt_diy/diy-part1.sh",
   "DIY_P2_SH": "diy_script/immortalwrt_diy/diy-part2.sh",
   "DIY_P3_SH": "diy_script/immortalwrt_diy/diy-part3.sh"
 }'
 
-lede_value='{
-  "REPO_URL": "https://github.com/coolsnowwolf/lede",
-  "REPO_BRANCH": "master",
-  "DIY_P1_SH": "diy_script/lean_diy/diy-part1.sh",
-  "DIY_P2_SH": "diy_script/lean_diy/diy-part2.sh",
-  "DIY_P3_SH": "diy_script/lean_diy/diy-part3.sh"
-}'
-
-# 平台列表直接取自 config/<平台>_config 下的 <PROFILE>.config 文件名
-for _p in "${source_code_platforms[@]}"; do
-    mapfile -t "${_p}_platforms" < <(Get_Config_List "$_p" | sed 's/\.config$//')
-done
+openwrt_platforms=(X86)
+immortalwrt_platforms=(X86)
 
 matrix_json="["
 source_matrix_json="["
