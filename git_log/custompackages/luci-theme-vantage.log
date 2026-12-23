@@ -1,0 +1,11 @@
+<details> <summary> <b>luci-theme-vantage new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/anothaDev/luci-theme-vantage/compare/bc6492367e510845c7c5278069b066e361eb7038...ddccdf3108eebf44edc9e320734b8a24f5a98160)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+ddccdf3|anothaDev|Wed Dec 23 16:15:14 2026 +0200|Check navigation and icon labels in every Vantage catalogue (#341)
+5cd6987|Misaka Master|Wed Dec 23 22:06:17 2026 +0800|Close the ubus connection after each wireless status poll (#343)
+37e855c|anothaDev|Tue Dec 22 16:09:21 2026 +0200|Test Low-power dashboard polling and chart recovery (#342)
+</details>

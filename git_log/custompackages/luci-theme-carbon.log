@@ -1,0 +1,9 @@
+<details> <summary> <b>luci-theme-carbon new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/mrjoechen/luci-theme-carbon/compare/26b4de7ebdd625e8e76a6f3afcb32896569e58a8...00c9b01295af0b6546e9077132f52659e4d1ac86)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+00c9b01|mrjoechen|Wed Dec 23 07:41:11 2026 +0800|feat: allow custom connected device names and icons (#37)
+</details>

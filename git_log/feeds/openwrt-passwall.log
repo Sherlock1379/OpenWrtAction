@@ -1,0 +1,10 @@
+<details> <summary> <b>openwrt-passwall new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall/compare/1a3ce4c003cbd1d1aa4234e98e22d79beb8cab09...becd8196b2ad41a8fa1e06a6fc7c3b6c555dc0e3)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+becd8196|lwbwrt|Wed Dec 23 17:48:29 2026 +0800|luci: migrate Xray to Freedom firewall and remove legacy Mux support
+d8bd51d4|lwbwrt|Wed Dec 23 15:01:29 2026 +0800|luci: add branding guidelines and version source checks to bug reports
+</details>

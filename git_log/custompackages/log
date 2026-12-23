@@ -1,4 +1,4 @@
-luci-theme-argon:4aa87c5ca628822924b5ad5764cc490f131a38e3
+luci-theme-argon:2480bac3c54b6dddcbef463b7bb106230deac9ae
 luci-app-argon-config:445af53fbee6e00fa6efc0ae33f8b2854df65500
 luci-theme-kucat:1c8e7f7c1052552f4fac09d60e5adc07ed33bfa3
 luci-app-kucat-config:e51de5e4f9c98c234777c26948ff454a2ae3dc99
@@ -19,5 +19,5 @@ luci-app-ddns-go:7092e6de6ad9fe3f7d327f70468dfd19e00d6f0e
 openwrt-smartdns:4be700dc3366275605a2a1996865d83ea9bb9a18
 luci-app-smartdns:b98e23898f0d8b4432ae6a0a79e26ecc9b3ed555
 luci-theme-7dollar:df1de12e0a3c0b44f53e90ffb3720aa22a9c3b3e
-luci-theme-vantage:bc6492367e510845c7c5278069b066e361eb7038
-luci-theme-carbon:26b4de7ebdd625e8e76a6f3afcb32896569e58a8
+luci-theme-vantage:ddccdf3108eebf44edc9e320734b8a24f5a98160
+luci-theme-carbon:00c9b01295af0b6546e9077132f52659e4d1ac86
