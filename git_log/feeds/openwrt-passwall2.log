@@ -1,0 +1,10 @@
+<details> <summary> <b>openwrt-passwall2 new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall2/compare/dce4bf1389a8762dda2b831c97bae85e2f9c4ca9...4cc52f6d2153e04f3b3d4cbc5331a50653e55736)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+4cc52f6|handsomeji|Fri Jan 1 20:21:23 2027 +0800|ci: sdk switch to openwrt-25.12.7
+031f84f|handsomeji|Fri Jan 1 00:32:43 2027 +0800|luci: bump 27.1.1
+</details>

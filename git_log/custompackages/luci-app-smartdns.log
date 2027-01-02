@@ -1,0 +1,9 @@
+<details> <summary> <b>luci-app-smartdns new commit log :rocket: </b> </summary>
+
+#### [:mega: Full Changelog. ](https://github.com/smartdns/luci-app-smartdns/compare/cf9c7fa4f370098eda5794c5f71d3cea77becf92...d77a725b3de26582c69aeba462f1b93b8af9d656)  
+:heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
+
+SHA|Author|Date|Message
+-|-|-|-
+d77a725|lwbwrt|Fri Jan 1 13:25:58 2027 +0800|i18n: update Chinese translations for packet marks and subscriptions
+</details>

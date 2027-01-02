@@ -50,8 +50,8 @@ clone_custom_packages () {
 
 
 
-    # git clone https://github.com/pymumu/openwrt-smartdns.git ${path}openwrt-smartdns
-    git clone https://github.com/pymumu/luci-app-smartdns.git ${path}luci-app-smartdns
+    # git clone https://github.com/smartdns/openwrt-smartdns.git ${path}openwrt-smartdns
+    git clone https://github.com/smartdns/luci-app-smartdns.git ${path}luci-app-smartdns
 
 
     
