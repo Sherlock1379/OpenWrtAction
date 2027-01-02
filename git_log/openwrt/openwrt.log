@@ -1,12 +1,12 @@
 <details> <summary> <b>openwrt new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/openwrt/openwrt/compare/819fd807c8fab2a21afd4bc4806e7e89737f6c08...446ac3d79a80a3c0097c1e357f45537c3b095c2d)  
+#### [:mega: Full Changelog. ](https://github.com/openwrt/openwrt/compare/446ac3d79a80a3c0097c1e357f45537c3b095c2d...c1ce215cbc36b0ce9ba2c4f73a7860f83d441406)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-446ac3d79a|David Bauer|Thu Jul 23 00:58:00 2026 +0200|mtd mtdsplit-fit: fix fit not found case
-7c66c73ae4|Jonas Jelonek|Tue Oct 27 15:42:13 2026 +0000|kernel: i2c: load PCA954x muxes during early boot
-bca740dbde|Erik Conijn|Fri Nov 27 11:33:49 2026 +0100|nvram: pad the committed data with NULs
-573160e701|Josef Schlehofer|Tue Dec 22 11:33:22 2026 +0100|mpc85xx: shrink the xz dictionary of the zImage
+c1ce215cbc|Felix Fietkau|Fri Jul 10 13:58:55 2026 +0200|wifi-scripts: emit a raw 64-hex PSK unquoted for station mode
+eeaa6a6964|Rosen Penev|Sat May 16 15:14:50 2026 -0700|gpio-button-hotplug: accept GPIO buttons with explicit IRQs
+a68ebcb208|Rosen Penev|Fri Dec 25 14:06:40 2026 -0800|generic: mv88e6xxx: use the default CPU port for trapped frames
+d1eac60462|Josef Schlehofer|Sun Nov 29 11:32:10 2026 +0100|ath79: fix reset button polarity on Xiaomi AIoT AC2350
 </details>

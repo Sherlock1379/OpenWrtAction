@@ -1,15 +1,25 @@
 <details> <summary> <b>routing new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/openwrt/routing/compare/bb984542bce5e57d869698b324f971fb543ec144...373928afa46e63cbe273d037397b7ba52a47fb23)  
+#### [:mega: Full Changelog. ](https://github.com/openwrt/routing/compare/373928afa46e63cbe273d037397b7ba52a47fb23...c66fe8d652b30924a72502345cee3c2a76bae1b7)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-373928a|Josef Schlehofer|Fri Dec 25 19:51:33 2026 +0100|batmand: fix security issues
-2fbee09|Josef Schlehofer|Thu Aug 6 09:46:35 2026 +0200|vis: fix revision info in binary and add test-version.sh
-72d2aff|Josef Schlehofer|Thu Aug 6 09:46:35 2026 +0200|batmand: drop the unused EXTRA_CFLAGS
-b519ed4|Christian Marangi|Sun Oct 25 14:25:29 2026 +0100|batmand: add version test validation
-ae8fc10|Josef Schlehofer|Thu Aug 6 11:32:03 2026 +0200|batmand: fix build with GCC 14
-18ad6f3|Bradford Zhang|Wed Dec 23 11:31:26 2026 +0800|bird3: update to 3.4.1
-db94172|Alan Feng|Sat Nov 7 21:42:55 2026 +0800|bird3: update to 3.4.0
+c66fe8d|Josef Schlehofer|Sat Dec 26 13:07:40 2026 +0100|batmand: don't restart twice when an interface comes back
+3417382|Josef Schlehofer|Sat Dec 26 10:16:47 2026 +0100|batmand: ignore the address of a device that is down
+d4f0b51|Josef Schlehofer|Fri Dec 25 23:32:49 2026 +0100|batmand: show the output in test-version.sh
+e2947e8|Josef Schlehofer|Fri Dec 25 23:32:49 2026 +0100|batmand: warn when iptables is missing
+2ab9f04|Josef Schlehofer|Fri Dec 25 23:32:48 2026 +0100|batmand: add an enabled option
+1a214fd|Josef Schlehofer|Fri Dec 25 23:32:48 2026 +0100|batmand: put an interface that is up first
+98595af|Josef Schlehofer|Fri Dec 25 23:32:48 2026 +0100|batmand: restart when an interface comes back
+57124c4|Josef Schlehofer|Fri Dec 25 23:32:47 2026 +0100|batmand: restart when an interface changes
+c90d51f|Josef Schlehofer|Fri Dec 25 23:32:47 2026 +0100|batmand: respawn and log errors
+1cfb441|Josef Schlehofer|Fri Dec 25 23:32:47 2026 +0100|batmand: pass options as separate arguments
+fab6c8f|Josef Schlehofer|Sat Dec 26 11:51:22 2026 +0100|batmand: don't lose commands for the policy routing script
+36e7e72|Josef Schlehofer|Sat Dec 26 11:51:21 2026 +0100|batmand: announce a gateway only while it works
+60a7e5f|Josef Schlehofer|Fri Dec 25 22:57:26 2026 +0100|batmand: fix smaller problems with networks and leases
+c831728|Josef Schlehofer|Fri Dec 25 22:57:25 2026 +0100|batmand: use all messages of a datagram
+055872e|Josef Schlehofer|Fri Dec 25 22:57:25 2026 +0100|batmand: notice local networks that come up later
+
+
 </details>

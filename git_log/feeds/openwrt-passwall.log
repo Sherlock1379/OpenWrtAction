@@ -1,21 +1,25 @@
 <details> <summary> <b>openwrt-passwall new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall/compare/becd8196b2ad41a8fa1e06a6fc7c3b6c555dc0e3...4458257edd9a5a2c9dd6b2997d1dccd171aa240e)  
+#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall/compare/4458257edd9a5a2c9dd6b2997d1dccd171aa240e...743690dbc63fe012fd0b5ec7695bb7611770b9c7)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-4458257e|lwbwrt|Sat Dec 26 22:01:36 2026 +0800|luci: improve mobile status card layout and prevent theme style conflicts
-e32f9c43|lwbwrt|Sat Dec 26 16:27:54 2026 +0800|luci: bump 26.12.26
-aca51fff|lwbwrt|Sat Dec 26 16:22:29 2026 +0800|luci: enable node IP bypass when iptables-mod-extra is missing
-bb5fc7c8|lwbwrt|Fri Dec 25 17:39:15 2026 +0800|luci: create missing nftables base chains when the table already exists
-6c8171cc|lwbwrt|Fri Dec 25 16:10:21 2026 +0800|luci: fix node URL tests when the service is stopped
-8eaf5554|lwbwrt|Fri Dec 25 15:55:24 2026 +0800|luci: simplify transparent proxy detection
-587c2a0b|Flynn|Fri Dec 25 13:01:42 2026 +0800|luci: use flat settings for the DNS SOCKS outbound (Xray 26.12.22+) (#4542)
-c6f8a8a3|lwbwrt|Fri Dec 25 00:23:22 2026 +0800|luci: query installed APK version offline and load app version asynchronously
-107cfc6f|lwbwrt|Thu Dec 24 23:03:31 2026 +0800|luci: make node IP bypass optional
-67d03eb0|lwbwrt|Thu Dec 24 20:37:19 2026 +0800|luci: run proxy processes with dedicated GID to prevent routing loops
-e149cd13|lwbwrt|Thu Dec 24 17:34:09 2026 +0800|luci: unify direct command execution and bypass proxy for node ping tests
-afa01c9b|lwbwrt|Thu Dec 24 10:17:08 2026 +0800|luci: allow stopping disabled services during subscription and rule updates
-745dd761|lwbwrt|Thu Dec 24 09:35:13 2026 +0800|luci: retain the latest 500 log lines instead of clearing the entire log
+743690db|lwbwrt|Sat Jan 2 16:20:48 2027 +0800|luci: keep drag handles at the end of action buttons
+e4585bc0|lwbwrt|Sat Jan 2 16:10:24 2027 +0800|luci: reorder navigation menus for better logical grouping
+5467d5d8|lwbwrt|Sat Jan 2 16:02:01 2027 +0800|luci: unify rule management pages
+fd368de4|lwbwrt|Sat Jan 2 14:33:32 2027 +0800|Revert "luci: improve language fallback when auto_lang is missing"
+d0861d61|lwbwrt|Sat Jan 2 14:18:03 2027 +0800|luci: simplify reload leak protection and drop failed TPROXY traffic
+137ddd0d|lwbwrt|Sat Jan 2 13:41:00 2027 +0800|luci: update User-Agent presets for Xray and sing-box
+9ea689d8|lwbwrt|Sat Jan 2 13:34:33 2027 +0800|luci: xray: fix VLESS flow, REALITY settings and User-Agent handling
+16e92a93|lwbwrt|Sat Jan 2 01:25:39 2027 +0800|luci: xray: prioritize balancer loopback rules over shunt rules
+ee51e631|lwbwrt|Sat Jan 2 01:04:45 2027 +0800|luci: avoid DNS blocking for conditional blackhole rules
+be3a5e50|lwbwrt|Sat Jan 2 00:24:33 2027 +0800|luci: fix shunt rule validation for Xray and sing-box
+5497f6c0|David Mandy|Sat Jan 2 00:05:09 2027 +0800|ci: optimize code Optimize OpenWrt SDK download speeds and add support for executing custom scripts.
+8509b4e0|lwbwrt|Fri Jan 1 23:16:04 2027 +0800|luci: improve XHTTP support
+ef6d26b8|lwbwrt|Fri Jan 1 21:56:31 2027 +0800|luci: add tabs to advanced settings
+62bb4ac7|lwbwrt|Fri Jan 1 13:41:50 2027 +0800|luci: fix inconsistent indentation in rule update logs
+a5fafeca|lwbwrt|Fri Jan 1 12:20:02 2027 +0800|firewall: preserve Tailscale mark bits in transparent proxy rules
+
+
 </details>

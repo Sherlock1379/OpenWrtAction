@@ -1,12 +1,25 @@
 <details> <summary> <b>luci-theme-vantage new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/anothaDev/luci-theme-vantage/compare/ddccdf3108eebf44edc9e320734b8a24f5a98160...22facc73377600736bf7053eac86a4d6d37b667e)  
+#### [:mega: Full Changelog. ](https://github.com/anothaDev/luci-theme-vantage/compare/22facc73377600736bf7053eac86a4d6d37b667e...8207273b748cdd47a1532b41246b682479a1c6cf)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-22facc7|Payti|Sat Dec 26 18:07:53 2026 +0100|Use hw-tc-offload parent device counters for non-bridge VLAN uplinks (#348)
-5e3c757|Eldhose|Sat Dec 26 17:39:11 2026 +0530|Add a Wi-Fi walk test to the client drawer (#337)
-2348890|anothaDev|Sat Dec 26 10:16:16 2026 +0200|Keep distinct per-VLAN FDB ages on trunk ports (#350)
-96493ca|Payti|Sat Dec 26 08:42:57 2026 +0100|Add Polish (pl) translations for all six packages (#349)
+8207273|Eldhose|Sat Jan 2 14:11:50 2027 +0530|Don't mark a newer client as an older device after legacy frames (#424)
+c086f51|anothaDev|Fri Jan 1 21:54:49 2027 +0200|Pin the Vantage 1.5.3 package checksums (#423)
+6d623aa|Eldhose|Sat Jan 2 01:02:49 2027 +0530|Keep the CPU temperature from showing a Wi-Fi chip's (#422)
+5acb19b|anothaDev|Fri Jan 1 21:09:08 2027 +0200|Prepare Vantage 1.5.3 (#421)
+c3dbc75|anothaDev|Fri Jan 1 20:58:45 2027 +0200|Tighten the updater, pairing and CI after two security reviews (#420)
+9f4ab96|Eldhose|Sat Jan 2 00:19:49 2027 +0530|Wait for Chromium's helpers before removing the E2E profile (#416)
+6626ee7|Eldhose|Sat Jan 2 00:10:17 2027 +0530|Count a client away for over five minutes as a new join (#415)
+0fcc257|anothaDev|Fri Jan 1 18:09:53 2027 +0100|Name IPv4 when an uplink provider sends only its IPv4 share (#414)
+64de3b4|anothaDev|Fri Jan 1 18:00:43 2027 +0100|Bring the roadmap up to date with 1.5.2 (#413)
+36d8b25|anothaDev|Fri Jan 1 15:18:46 2027 +0100|Read non-duplicate /sys/class/hwmon temperature sensors in luci.vantage thermal (#412)
+297ea7d|anothaDev|Fri Jan 1 15:18:41 2027 +0100|Isolate proxy paths in libuci plugin fixture and handle long TMPDIR (#411)
+5f54e14|anothaDev|Fri Jan 1 15:18:36 2027 +0100|Keep Wired count stable when a Wi-Fi client leaves a paired AP (#410)
+61d285b|Andrei|Fri Jan 1 16:18:32 2027 +0200|Theme: add a sidebar icon for Advanced Reboot (#408)
+a57525f|anothaDev|Wed Dec 30 08:07:34 2026 +0100|Pin the Vantage 1.5.2 package checksums (#405)
+fa901d9|anothaDev|Wed Dec 30 07:45:41 2026 +0100|Detect non-procd PassWall and PassWall 2 in luci.vantage proxies (#404)
+
+
 </details>
