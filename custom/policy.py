@@ -13,7 +13,10 @@ ROOT = HERE.parent
 PLATFORMS = ("openwrt", "immortalwrt")
 SEED = "x86/64/DEVICE_generic.config"
 NAME = r"[A-Za-z0-9][A-Za-z0-9+._-]*"
-REQUIRED = {"udp2raw", "dropbear", "luci-compat", "dnsmasq-full"}
+# sched-bpf packages act_bpf.ko, but its Makefile does not select sched-core
+# (the provider of CONFIG_NET_CLS_ACT). Keep the pair in every rendered seed.
+REQUIRED = {"udp2raw", "dropbear", "luci-compat", "dnsmasq-full",
+            "kmod-sched-core", "kmod-sched-bpf"}
 # Keep the network stack, drivers, translations and dependency choices in the seed.
 # Do not retain standalone services just because a removed app enabled them.
 EXTRAS = {"luci-app-nikki", "luci-app-ksmbd", "luci-app-netdata"}

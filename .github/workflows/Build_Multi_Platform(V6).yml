@@ -573,25 +573,22 @@ jobs:
           cd $GITHUB_WORKSPACE/openwrt
           timeout 25m make download -j8
 
-      - name: Compile Packages and Firmware
+      - name: Compile kernel, verify BPF modules and build firmware
         id: compile
-        if: steps.matrix_status.outputs.status != 'success' && !cancelled()
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        if: success() && steps.matrix_status.outputs.status != 'success'
         run: |
           cd openwrt
           df -h
+          bash "$GITHUB_WORKSPACE/custom/build-verified.sh"
 
-
-          if [[ ${{ fromJSON(github.run_attempt) }} == 3 ]]; then
-              make -j$(nproc) V=s
-              MAKE_EXIT_CODE=$?
-              exit $MAKE_EXIT_CODE
-          else
-              make -j$(nproc)
-              MAKE_EXIT_CODE=$?
-              exit $MAKE_EXIT_CODE
-          fi
+      - name: Save failed X86 build logs
+        if: failure() && steps.compile.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: diagnostics-${{ matrix.source_code_platform }}-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/firmware-logs/
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: Organize Files
         id: organize
