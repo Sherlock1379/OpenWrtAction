@@ -1,13 +1,13 @@
 #!/bin/bash
 # 直接按目录扫描 config/<平台>_config/<BOARD>/<SUBTARGET>/<PROFILE>.config，不再依赖任何映射表。
-# 源码平台: openwrt | immortalwrt | lede；配置名: <PROFILE>.config 或 <PROFILE>（如 DEVICE_generic）
+# 源码平台: openwrt | immortalwrt；配置名: <PROFILE>.config 或 <PROFILE>（如 DEVICE_generic）
 # seed 位于 config/seed/<平台>_config/ 下，与 config 目录结构一致。
 
 CONFIG_PATH_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # 输出平台下所有 <PROFILE>.config 文件名（已排序）
 Get_Config_List() {
-    find "$CONFIG_PATH_ROOT/config/${1}_config" -type f -name '*.config' -printf '%f\n' 2>/dev/null | sort
+    case "$1" in openwrt|immortalwrt) echo X86.config ;; *) return 1 ;; esac
 }
 
 Get_Config_Path() {
@@ -19,6 +19,10 @@ Get_Config_Path() {
 Get_Seed_Path() {
     local path
     path=$(Get_Config_Path "$1" "$2") || return 1
+    if [[ "${2%.config}" == X86 ]]; then
+        echo "$CONFIG_PATH_ROOT/config/seed/${1}_config/x86/64/DEVICE_generic.config"
+        return
+    fi
     echo "$CONFIG_PATH_ROOT/config/seed/${1}_config/${path#$CONFIG_PATH_ROOT/config/${1}_config/}"
 }
 

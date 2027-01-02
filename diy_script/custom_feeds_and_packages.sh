@@ -4,7 +4,6 @@
 export repos=(
   "src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git"
   "src-git passwall https://github.com/Openwrt-Passwall/openwrt-passwall.git"
-  "src-git nikki https://github.com/nikkinikki-org/OpenWrt-nikki.git;main"
   "src-git OpenClash https://github.com/vernesong/OpenClash"
 )
 
@@ -44,25 +43,19 @@ clone_custom_packages () {
     git clone https://github.com/anothaDev/luci-theme-vantage.git ${path}luci-theme-vantage
 
 
-    # git clone https://github.com/hakureiyuyuko/luci-theme-ctmodem.git ${path}luci-theme-ctmodem
-    # 该主题 Makefile 使用相对路径 ../../luci.mk, 在 package/custom_packages 下无法找到, 改为 feeds 中的路径
-    # sed -i 's#^include[[:blank:]]\+\.\./\.\./luci\.mk#include $(TOPDIR)/feeds/luci/luci.mk#' "${path}luci-theme-ctmodem/luci-theme-ctmodem/Makefile"
-
-
-
-    # git clone https://github.com/smartdns/openwrt-smartdns.git ${path}openwrt-smartdns
     git clone https://github.com/smartdns/luci-app-smartdns.git ${path}luci-app-smartdns
+    git clone https://github.com/sirpdboy/netspeedtest.git ${path}netspeedtest
+    git clone https://github.com/timsaya/openwrt-bandix.git ${path}openwrt-bandix
+    git clone https://github.com/timsaya/luci-app-bandix.git ${path}luci-app-bandix
+    git clone https://github.com/timsaya/openwrt-bandix-plus.git ${path}openwrt-bandix-plus
+    git clone https://github.com/timsaya/luci-app-bandix-plus.git ${path}luci-app-bandix-plus
 
+    # These feeds don't ship the LuCI frontend. Pair it with ImmortalWrt's udp2raw binary.
+    git clone https://github.com/zhaoxuzuzhi/luci-app-udp2raw.git "${path}luci-app-udp2raw" || return 1
+    git -C "${path}luci-app-udp2raw" checkout --detach 6cadebb8a8bd29ad2f3bfd903d65627d91b94bfa || return 1
+    sed -i 's/^LUCI_DEPENDS:=+udp2raw-tunnel$/LUCI_DEPENDS:=+udp2raw +luci-compat/' "${path}luci-app-udp2raw/Makefile"
+    sed -i -E 's/^([[:space:]]*PKG_VERSION:= *[0-9.]+).*/\1/' "${path}luci-theme-alpha/Makefile"
 
-    
-    # git clone https://github.com/destan19/OpenAppFilter.git ${path}OpenAppFilter
-
-    
-
-    # sed -i '/^[\t ]*PKG_VERSION:=/ s/\(PKG_VERSION:= *\)[^0-9.]*\([0-9.]*\)[^0-9.]*/\1\2/' "${path}luci-theme-alpha-reborn/Makefile"
-    sed -i '/^[\t ]*PKG_VERSION:=/ s/\(PKG_VERSION:= *\)[^0-9.]*\([0-9.]*\)[^0-9.]*/\1\2/' "${path}luci-theme-alpha/Makefile"
-
-    
     local target="luci.main.mediaurlbase="
 
     echo "开始全量扫描并注释目标字符串, 取消主题自动设置为默认主题..."

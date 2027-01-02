@@ -6,7 +6,6 @@ source $GITHUB_WORKSPACE/compile_script/platforms.sh
 # 声明全局数组
 declare -a openwrt_REPO_URLS=() 
 declare -a immortalwrt_REPO_URLS=()
-declare -a lede_REPO_URLS=() 
 declare -a all_REPO_URLS=()
 
 # ==========================================
@@ -105,9 +104,6 @@ process_repo() {
         immortalwrt)
             immortalwrt_REPO_URLS+=("$repo_url $repo_branch")
             ;;
-        lede)
-            lede_REPO_URLS+=("$repo_url $repo_branch")
-            ;;
     esac
     while IFS= read -r line; do
         if [[ -z "$line" ]] || [[ "$line" =~ ^# ]]; then continue; fi
@@ -120,7 +116,6 @@ process_repo() {
                 case "$platform" in
                     openwrt) openwrt_REPO_URLS+=("$entry") ;;
                     immortalwrt) immortalwrt_REPO_URLS+=("$entry") ;;
-                    lede) lede_REPO_URLS+=("$entry") ;;
                 esac
             fi
         fi

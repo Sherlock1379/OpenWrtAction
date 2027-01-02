@@ -47,7 +47,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.sha }}
 
       - name: Read Platforms From File
         id: read-platforms
@@ -77,7 +77,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.sha }}
 
       - name: Clone Source Code
         working-directory: /workdir
@@ -146,7 +146,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.sha }}
 
       - name: Matrix Status
         id: matrix_status
@@ -192,7 +192,7 @@ jobs:
           DEBIAN_FRONTEND: noninteractive
         run: |
           sudo apt-get -qq update
-          sudo apt-get -qq install $(curl -fsSL https://github.com/${{ github.repository }}/raw/main/diy_script/${{ matrix.source_code_platform }}_dependence)
+          sudo apt-get -qq install $(cat "diy_script/${{ matrix.source_code_platform }}_dependence")
 
       - name: Initialization Directory
         working-directory: /workdir
@@ -246,11 +246,8 @@ jobs:
       - name: Load Configuration
         if: steps.matrix_status.outputs.status != 'success'
         run: |
-          source $GITHUB_WORKSPACE/compile_script/config_path.sh
-          config_path=$(Get_Config_Path "${{ matrix.source_code_platform }}" "${{ matrix.platform }}")
-          [ -e "$config_path" ] && cp -r "$config_path" openwrt/.config
           cd openwrt
-          make defconfig
+          bash "$GITHUB_WORKSPACE/custom/configure.sh" "${{ matrix.source_code_platform }}" "${{ matrix.platform }}"
 
       - name: Git Restore Mtime (True SSoT) And DL Restore Time
         if: steps.matrix_status.outputs.status != 'success'

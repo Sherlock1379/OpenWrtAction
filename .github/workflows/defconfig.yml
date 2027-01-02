@@ -12,17 +12,9 @@ name: Defconfig
 
 on:
   workflow_dispatch:
-    inputs:
-      ssh:
-        description: 'SSH connection to Actions'
-        required: false
-        default: 'false'
-      is_copy_seeds:
-        description: 'Do you want to copy the seed?'
-        required: false
-        default: 'false'
-  # schedule:
-  #   - cron: 0 */8 * * *
+
+permissions:
+  contents: read
 
 env:
   MAKE_DEFCONFIG_SH: compile_script/step01_make_defconfig.sh
@@ -122,59 +114,15 @@ jobs:
           cd openwrt
           $GITHUB_WORKSPACE/${{ matrix.value.DIY_P3_SH }}
 
-      - name: Pull the latest changes and Create temporary branch
-        run: |
-          git fetch origin
-          git reset --hard origin/${{ github.ref_name }}
-          git checkout -b temp-${{ matrix.source_code_platform }}
-
       - name: Make Defconfig Custom Configuration
         run: |
           chmod +x $MAKE_DEFCONFIG_SH
           cd openwrt
-          $GITHUB_WORKSPACE/$MAKE_DEFCONFIG_SH "${{ matrix.source_code_platform }}" "${{ github.event.inputs.is_copy_seeds }}"
+          $GITHUB_WORKSPACE/$MAKE_DEFCONFIG_SH "${{ matrix.source_code_platform }}"
 
-      - name: Merge and push changes with "theirs" strategy
-        run: |
-          git checkout temp-${{ matrix.source_code_platform }}
-          git add .
-
-          if ! git diff --cached --quiet; then
-            git config user.name "smallprogram"
-            git config user.email "smallprogram@foxmail.com"
-            git commit -m "[CI] Configuration: update code for ${{ matrix.source_code_platform }}"
-
-            MAX_RETRIES=10
-            RETRY_COUNT=0
-            
-            # 循环重试机制解决矩阵并发 Push 冲突
-            while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
-              git checkout ${{ github.ref_name }}
-              git fetch origin ${{ github.ref_name }}
-              git reset --hard origin/${{ github.ref_name }}
-              
-              # 合并当前的临时分支
-              # git merge temp-${{ matrix.source_code_platform }} --strategy-option theirs --no-edit
-              git merge temp-${{ matrix.source_code_platform }} --strategy-option theirs -m "[CI] Merge: temp-${{ matrix.source_code_platform }}"
-              
-              if git push origin ${{ github.ref_name }}; then
-                echo "Push successful!"
-                break
-              else
-                echo "Push failed due to concurrent update. Retrying in a few seconds..."
-                git reset --hard HEAD~1
-                RETRY_COUNT=$((RETRY_COUNT+1))
-                sleep $((RANDOM % 5 + 3)) # 随机等待 3-7 秒错开并发
-              fi
-            done
-            
-            if [ $RETRY_COUNT -eq $MAX_RETRIES ]; then
-              echo "Failed to push after $MAX_RETRIES attempts."
-              exit 100
-            fi
-
-            # 只删除本地临时分支
-            git branch -D temp-${{ matrix.source_code_platform }} || echo "Local temp branch not found"
-          else
-            echo "No changes to commit."
-          fi
+      - name: Save resolved X86 configuration
+        uses: actions/upload-artifact@v7
+        with:
+          name: config-${{ matrix.source_code_platform }}-X86
+          path: config/${{ matrix.source_code_platform }}_config/X86.config
+          if-no-files-found: error

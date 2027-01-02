@@ -6,31 +6,12 @@ source_code_platform=$2
 source $GITHUB_WORKSPACE/compile_script/platforms.sh
 source $GITHUB_WORKSPACE/compile_script/config_path.sh
 
-# echo "[![](https://img.shields.io/github/downloads/smallprogram/OpenWrtAction/$release_tag/total?style=flat-square)](https://github.com/smallprogram/MyAction)">> release.txt
-# echo ""
-# echo "## Source Code Information">> release.txt
-# echo "[![](https://img.shields.io/badge/sorce-immortalwrt-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/immortalwrt/immortalwrt) [![](https://img.shields.io/badge/sorce-lean-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/coolsnowwolf/lede) [![](https://img.shields.io/badge/sorce-openwrt-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/openwrt/openwrt)
-# ">> release.txt
-# echo ""
-# echo "## Build Information"
-
-# echo "<table>">>release.txt
-# echo "  <tr>">>release.txt
-# echo "    <th>platform</th>">>release.txt
-# echo "    <th>source platform</th>">>release.txt
-# echo "    <th>kernel</th>">>release.txt
-# echo "    <th>target</th>">>release.txt
-# echo "    <th>compile status</th>">>release.txt
-# echo "  </tr>">>release.txt
-
-
-
 if [[ "$source_code_platform" == "openwrt" ]]; then
   selected_platforms=("${openwrt_platforms[@]}")
 elif [[ "$source_code_platform" == "immortalwrt" ]]; then
   selected_platforms=("${immortalwrt_platforms[@]}")
-elif [[ "$source_code_platform" == "lede" ]]; then
-  selected_platforms=("${lede_platforms[@]}")
+else
+  exit 2
 fi
 
 
@@ -52,11 +33,8 @@ for platform in "${selected_platforms[@]}"; do
     # kernel_version=$(sed -n '2p' "$GITHUB_WORKSPACE/openwrt/include/kernel-$kernel" | awk -F '-' '{print $2}' | awk -F ' =' '{print $1}')
 
     # Get the kernel version from the corresponding kernel file
-    if [[ "$source_code_platform" == "lede" ]]; then
-      kernel_version=$(sed -n '2p' "$GITHUB_WORKSPACE/openwrt/include/kernel-$kernel" | awk -F '-' '{print $2}' | awk -F ' =' '{print $1}')
-    else
       kernel_version=$(sed -n '2p' "$GITHUB_WORKSPACE/openwrt/target/linux/generic/kernel-$kernel" | awk -F '-' '{print $2}' | awk -F ' =' '{print $1}')  
-    fi
+
 
 
     echo "  <tr>">>release_$source_code_platform.txt

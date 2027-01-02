@@ -393,17 +393,10 @@ Func_Defconfig(){
     Func_LogMessage "开始执行make defconfig!" "Start to execute make defconfig!"
     sleep 1s
     rm -rf tmp/
-    make defconfig | tee -a /home/${user_name}/${log_folder_name}/${folder_name}/Func_Main3_make_defconfig-git_log.log
-
-    # 用seed生成的config经过defconfig后，更新仓库中的现有config
-    if [ "$is_use_seed" = "true" ] && [ "$inject_from_source" = "true" ]; then
-        cp -a /home/${user_name}/${openwrt_dir}/.config "$(Get_Config_Path "${openwrt_dir_front}" "${config_name}")"
-        if [ -n "$(git -C /home/${user_name}/OpenWrtAction status -s)" ]; then
-            git -C /home/${user_name}/OpenWrtAction add .
-            git -C /home/${user_name}/OpenWrtAction commit -m "update $config_name from seed by local bash"
-            git -C /home/${user_name}/OpenWrtAction push origin
-            Func_LogSuccess "已将seed生成的config同步回OpenwrtAction" "The config generated from seed has been synchronized back to OpenwrtAction"
-        fi
+    if [[ "${config_name%.config}" == X86 ]]; then
+        bash ../OpenWrtAction/custom/configure.sh "$openwrt_dir_front" X86 || exit 1
+    else
+        make defconfig || exit 1
     fi
 
     cp -a /home/${user_name}/${openwrt_dir}/.config /home/${user_name}/${log_folder_name}/${folder_name}/.config_new

@@ -13,7 +13,7 @@
 
 <div align="center">
 
-[![Visitors](https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fgithub.com%2Fsmallprogram%2FOpenWrtAction&countColor=%2344cc11&style=flat-square)](https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fsmallprogram%2FOpenWrtAction) ![](https://img.shields.io/github/downloads/smallprogram/OpenWrtAction/total?style=flat-square) ![](https://img.shields.io/github/repo-size/smallprogram/OpenWrtAction?style=flat-square) ![](https://img.shields.io/github/release-date/smallprogram/OpenWrtAction?style=flat-square) ![](https://img.shields.io/github/last-commit/smallprogram/OpenWrtAction?style=flat-square) [![](https://img.shields.io/github/license/smallprogram/OpenWrtAction?style=flat-square)](https://github.com/smallprogram/OpenWrtAction/blob/main/LICENSE?style=flat-square)
+[![Visitors](https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fgithub.com%2Fsmallprogram%2FOpenWrtAction&countColor=%2344cc11&style=flat-square)](https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fsmallprogram%2FOpenWrtAction) ![](https://img.shields.io/github/downloads/Sherlock1379/OpenWrtAction/total?style=flat-square) ![](https://img.shields.io/github/repo-size/Sherlock1379/OpenWrtAction?style=flat-square) ![](https://img.shields.io/github/release-date/Sherlock1379/OpenWrtAction?style=flat-square) ![](https://img.shields.io/github/last-commit/Sherlock1379/OpenWrtAction?style=flat-square) [![](https://img.shields.io/github/license/Sherlock1379/OpenWrtAction?style=flat-square)](https://github.com/Sherlock1379/OpenWrtAction/blob/main/LICENSE?style=flat-square)
 
 
 </div>
@@ -25,13 +25,6 @@
 ---
 
 ## 💻 Source Code Platform
-<!-- <div align="center">
-
-[![](https://img.shields.io/badge/source-immortalwrt-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/immortalwrt/immortalwrt) [![](https://img.shields.io/badge/source-lean-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/coolsnowwolf/lede) [![](https://img.shields.io/badge/source-openwrt-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/openwrt/openwrt)
-
-</div> -->
-
-
 [![](https://img.shields.io/badge/source-openwrt_25.12-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/openwrt/openwrt) 
 ![](https://img.shields.io/badge/⭐⭐⭐⭐⭐-Highly_Recommended-brightgreen?style=flat-square)
  ```
@@ -61,28 +54,10 @@
  -------------------------------------------------------------------------
 ```
 
-[![](https://img.shields.io/badge/source-lean_SNAPSHOT-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/coolsnowwolf/lede)
-![](https://img.shields.io/badge/⭐⭐⭐-Recommended-brightgreen?style=flat-square)
-
-```
-     _________
-    /        /\        _    ___ ___  ___
-   /  LE    /  \      | |  | __|   \| __|
-  /    DE  /    \     | |__| _|| |) | _|
- /________/  LE  \    |____|___|___/|___|
- \        \   DE /
-  \    LE  \    /  -------------------------------------------------------
-   \  DE    \  /    OpenWrt SNAPSHOT, https://github.com/coolsnowwolf/lede
-    \________\/    -------------------------------------------------------
-```
-
-
----
-
 ## ⚙️ WorkFlow
 |ActionStatus|Network Support|Latest Release|Latest Download|
 |-|-|-|-|
-|[![Build_Multi_Platform(V6)](https://github.com/smallprogram/OpenWrtAction/actions/workflows/Build_Multi_Platform(V6).yml/badge.svg)](https://github.com/smallprogram/OpenWrtAction/actions/workflows/Build_Multi_Platform(V6).yml)|![](https://img.shields.io/badge/-IPv4-green) ![](https://img.shields.io/badge/-IPv6-yellowgreen)|![GitHub release (with filter)](https://img.shields.io/github/v/release/smallprogram/OpenWrtAction)|[![GitHub release (latest by date)](https://img.shields.io/github/downloads/smallprogram/OpenWrtAction/latest/total?style=flat-square)](https://github.com/smallprogram/OpenWrtAction/releases/latest)|
+|[![Build_Multi_Platform(V6)](https://github.com/Sherlock1379/OpenWrtAction/actions/workflows/Build_Multi_Platform(V6).yml/badge.svg)](https://github.com/Sherlock1379/OpenWrtAction/actions/workflows/Build_Multi_Platform(V6).yml)|![](https://img.shields.io/badge/-IPv4-green) ![](https://img.shields.io/badge/-IPv6-yellowgreen)|![GitHub release (with filter)](https://img.shields.io/github/v/release/Sherlock1379/OpenWrtAction)|[![GitHub release (latest by date)](https://img.shields.io/github/downloads/Sherlock1379/OpenWrtAction/latest/total?style=flat-square)](https://github.com/Sherlock1379/OpenWrtAction/releases/latest)|
 
 
 ## 📥 Release Guide
@@ -138,14 +113,11 @@
 
 ## 🌟 Featured Plugins
 
-Selected plug-in configuration, covering common functions such as network acceleration, theme beautification, system management, etc.
+以下是上游的候选列表。本仓库按 [X86 规则](../custom/firmware.json) 选包，只编译 OpenWrt 和 ImmortalWrt 的 x86/64 固件。新主题自动保留，其他新增项暂不预装，详见[待确认清单](../custom/review.md)。
 
-![](https://img.shields.io/badge/Visual_Studio_Code_SSH-Support-green)
-![](https://img.shields.io/badge/Dropbear_SSH-port2222-green)
-![](https://img.shields.io/badge/OpenSSH-port22-green)
+默认 LAN 为 `192.168.89.2`，Dropbear SSH 端口为 `2222`。保留配置升级时会沿用已有的自定义地址。
 
-
-
+<!-- catalog:start -->
 ### 📡 Network and Agent
 ```
 CONFIG_PACKAGE_luci-app-adguardhome=y
@@ -230,25 +202,15 @@ CONFIG_PACKAGE_luci-app-vantage-traffic=y
 CONFIG_PACKAGE_luci-app-vantage-updater=y
 CONFIG_PACKAGE_luci-theme-vantage=y
 ```
+<!-- catalog:end -->
 
-### 🚀 luci-app-ghfu
-
-You can directly update to the latest firmware from this repository via LuCI, thereby bypassing the tedious manual update process. For more details, please refer to https://github.com/smallprogram/openwrt-ghfu.
-
-![alt text](pic/ghfu/en.png)
-
-![alt text](pic/ghfu/en_update.png)
-
-
----
- 
 ## 🔗 Quick Jump
-#### [🧭 Latest firmware list, click to get it](https://github.com/smallprogram/OpenWrtAction/tags)
+#### [🧭 Latest firmware list, click to get it](https://github.com/Sherlock1379/OpenWrtAction/tags)
 #### [🧭 R1 Soft Router Installation ESXi 8.0 Tutorial](R1_ESXI8.md)
 ---
 ## 📚 Related parameters
 ```
-1. Default address:`10.10.0.253`
+1. Default address:`192.168.89.2`
 2. Default account:`root`
 3. Default password:`None`
 ```
@@ -263,7 +225,7 @@ Before running, please make sure that your compilation environment has installed
 
 #### First execution
 ```shell
-git clone https://github.com/smallprogram/OpenWrtAction
+git clone https://github.com/Sherlock1379/OpenWrtAction
 cd OpenWrtAction
 bash wsl2op.sh
 ```
@@ -281,7 +243,6 @@ Special thanks to the following projects/communities for providing inspiration a
 
 - [openwrt](https://github.com/openwrt/openwrt.git)
 - [immortalwrt](https://github.com/immortalwrt/immortalwrt.git)
-- [lede](https://github.com/coolsnowwolf/lede)
 - And every enthusiastic user in the community ❤️
 
 <p align="center">

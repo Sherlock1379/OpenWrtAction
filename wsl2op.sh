@@ -118,7 +118,6 @@ fi
 Func_LogMessage "请选择要编译的平台：" "Please choose the configuration file to import:"
 Func_LogMessage "1) openwrt" "1) platform_openwrt.sh"
 Func_LogMessage "2) immortalwrt" "2) platform_immortalwrt.sh"
-Func_LogMessage "3) lean" "3) platform_lean.sh"
 Func_LogMessage "将在15秒后默认选择 platform_openwrt.sh..." "The default choice will be platform_openwrt.sh in 15 seconds..."
 
 # 使用read命令等待用户输入，超时15秒后自动选择1
@@ -133,10 +132,6 @@ case $choice in
     2)
         Func_LogMessage "选择 platform_immortalwrt.sh" "Selected platform_immortalwrt.sh"
         source ./platform_immortalwrt.sh
-        ;;
-    3)
-        Func_LogMessage "选择 platform_lean.sh" "Selected platform_lean.sh"
-        source ./platform_lean.sh
         ;;
     *)
         Func_LogMessage "超时或无效输入，默认选择 platform_openwrt.sh" "Timeout or invalid input, defaulting to platform_openwrt.sh"

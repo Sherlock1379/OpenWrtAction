@@ -1,0 +1,89 @@
+{
+  "lan": "192.168.89.2",
+  "sources": [
+    "openwrt",
+    "immortalwrt"
+  ],
+  "profile": "X86",
+  "keep": {
+    "network": [
+      "luci-app-passwall",
+      "luci-app-openclash",
+      "luci-app-smartdns",
+      "luci-app-upnp",
+      "luci-app-udp2raw"
+    ],
+    "tools": [
+      "luci-app-acl",
+      "luci-app-commands",
+      "luci-app-ramfree",
+      "luci-app-hd-idle",
+      "luci-app-ttyd",
+      "luci-app-diskman",
+      "luci-app-package-manager",
+      "luci-app-netspeedtest",
+      "luci-app-vlmcsd",
+      "luci-app-wol"
+    ],
+    "monitoring": [
+      "luci-app-bandix",
+      "luci-app-bandix-plus",
+      "luci-app-firewall",
+      "luci-app-statistics",
+      "luci-app-vnstat2"
+    ],
+    "security": [],
+    "themes": [
+      "luci-theme-7dollar",
+      "luci-theme-argon",
+      "luci-app-argon-config",
+      "luci-theme-carbon",
+      "luci-theme-kucat",
+      "luci-app-kucat-config",
+      "luci-theme-aurora",
+      "luci-theme-material3",
+      "luci-theme-Arwi",
+      "luci-theme-alpha",
+      "luci-app-alpha-config",
+      "luci-theme-bootstrap",
+      "luci-theme-footstrap",
+      "luci-theme-material",
+      "luci-theme-openwrt",
+      "luci-theme-openwrt-2020",
+      "luci-app-vantage",
+      "luci-app-vantage-aps",
+      "luci-app-vantage-tailscale",
+      "luci-app-vantage-traffic",
+      "luci-app-vantage-updater",
+      "luci-theme-vantage"
+    ]
+  },
+  "exclude": [
+    "luci-app-adguardhome",
+    "luci-app-ddns-go",
+    "luci-app-homeproxy",
+    "luci-app-mosdns",
+    "luci-app-passwall2",
+    "luci-app-openvpn",
+    "luci-app-ssr-plus",
+    "luci-app-tailscale-community",
+    "luci-app-udpxy",
+    "luci-proto-wireguard",
+    "luci-app-cloudflared",
+    "luci-app-zerotier",
+    "nmap-full",
+    "luci-app-rustdesk-server",
+    "luci-app-accesspolicycontroller",
+    "luci-app-ghfu",
+    "luci-app-cifs-mount",
+    "luci-app-keepalived",
+    "luci-app-uhttpd",
+    "openssh-server",
+    "openssh-sftp-server",
+    "luci-app-wechatpush",
+    "luci-app-eqos",
+    "luci-app-acme",
+    "luci-app-arpbind",
+    "luci-app-banip"
+  ]
+}

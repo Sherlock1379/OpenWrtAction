@@ -23,6 +23,8 @@ immortalwrt_value='{
 openwrt_platforms=(X86)
 immortalwrt_platforms=(X86)
 
+[[ "${BASH_SOURCE[0]}" == "$0" ]] || return 0
+
 matrix_json="["
 source_matrix_json="["
 

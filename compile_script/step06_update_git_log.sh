@@ -1,7 +1,7 @@
 #!/bin/bash
 source $GITHUB_WORKSPACE/compile_script/main_and_feeds_url.sh
 release_tag=$1
-git_folders=(openwrt immortalwrt lede feeds custompackages)
+git_folders=(openwrt immortalwrt feeds custompackages)
 
 cd $GITHUB_WORKSPACE
 
@@ -15,11 +15,13 @@ ensure_log_trailing_newline() {
 }
 
 # 初始化 release.txt
-echo "[![](https://img.shields.io/github/downloads/smallprogram/OpenWrtAction/$release_tag/total?style=flat-square)](https://github.com/smallprogram/MyAction)"> release.txt
+echo "[![](https://img.shields.io/github/downloads/Sherlock1379/OpenWrtAction/$release_tag/total?style=flat-square)](https://github.com/Sherlock1379/OpenWrtAction/releases)"> release.txt
 
 echo "">> release.txt
+echo "X86_64 · LAN $(python3 custom/policy.py lan) · Dropbear 2222" >> release.txt
+python3 custom/policy.py report >> release.txt
 echo "## Source Code Information">> release.txt
-echo "[![](https://img.shields.io/badge/source-openwrt_25.12-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/openwrt/openwrt) [![](https://img.shields.io/badge/source-immortalwrt_25.12-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/immortalwrt/immortalwrt) [![](https://img.shields.io/badge/source-lean_SNAPSHOT-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/coolsnowwolf/lede)">> release.txt
+echo "[![](https://img.shields.io/badge/source-openwrt_25.12-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/openwrt/openwrt) [![](https://img.shields.io/badge/source-immortalwrt_25.12-green?logo=openwrt&logoColor=green&style=flat-square)](https://github.com/immortalwrt/immortalwrt)">> release.txt
 echo "">>release.txt
 echo "## Build Information">> release.txt
 
@@ -64,7 +66,7 @@ for git_folder in "${git_folders[@]}"; do
         echo "### custom packages" >>release.txt
         echo "">>release.txt
     fi
-    if [[ "$git_folder" == "openwrt" || "$git_folder" == "immortalwrt" || "$git_folder" == "lede" ]]; then
+    if [[ "$git_folder" == "openwrt" || "$git_folder" == "immortalwrt" ]]; then
         echo "">>release.txt
         echo "### $git_folder" >>release.txt
         echo "">>release.txt

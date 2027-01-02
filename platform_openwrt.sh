@@ -1,4 +1,4 @@
-# 默认lean源码文件夹名
+# 默认OpenWrt源码文件夹名
 openwrt_dir_front=openwrt
 openwrt_dir=${openwrt_dir_front}_${openwrt_branch}_${config_name}
 # config列表

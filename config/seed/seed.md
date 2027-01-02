@@ -8,6 +8,3 @@ rm -rf .config && make menuconfig && cat ../OpenWrtAction/config/seed/immortalwr
 
 ##### 初始化openwrt config（示例：X86）
 rm -rf .config && make menuconfig && cat ../OpenWrtAction/config/seed/openwrt_config/x86/64/DEVICE_generic.config >> .config && make defconfig && cp -f .config ../OpenWrtAction/config/openwrt_config/x86/64/DEVICE_generic.config
-
-##### 初始化lede config（示例：R2S）
-rm -rf .config && make menuconfig && cat ../OpenWrtAction/config/seed/lede_config/rockchip/armv8/DEVICE_friendlyarm_nanopi-r2s.config >> .config && make defconfig && cp -f .config ../OpenWrtAction/config/lede_config/rockchip/armv8/DEVICE_friendlyarm_nanopi-r2s.config

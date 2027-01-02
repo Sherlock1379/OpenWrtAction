@@ -45,7 +45,7 @@ concurrency:
 
 jobs:
   job_init:
-    if: github.repository == 'Sherlock1379/OpenWrtAction'
+    if: github.repository == 'Sherlock1379/OpenWrtAction' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     name: Init
     outputs:
@@ -61,11 +61,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.sha }}
 
       - name: Read Platforms From File
         id: read-platforms
         run: |
+          python3 custom/policy.py generate
           bash compile_script/platforms.sh
   
   job_source_init:
@@ -91,7 +92,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.sha }}
 
       - name: Clone Source Code
         working-directory: /workdir
@@ -130,63 +131,12 @@ jobs:
           cd openwrt
           $GITHUB_WORKSPACE/${{ matrix.value.DIY_P3_SH }}
 
-      - name: Create temporary branch
-        run: |
-          git checkout -b temp-${{ matrix.source_code_platform }}
-
-
-
       - name: Make Defconfig Custom Configuration
         run: |
           chmod +x compile_script/step01_make_defconfig.sh
           cd openwrt
           $GITHUB_WORKSPACE/compile_script/step01_make_defconfig.sh "${{ matrix.source_code_platform }}"
 
-
-      - name: Merge and push changes with "theirs" strategy
-        run: |
-          git checkout temp-${{ matrix.source_code_platform }}
-          git add .
-
-          if ! git diff --cached --quiet; then
-            git config user.name "smallprogram"
-            git config user.email "smallprogram@foxmail.com"
-            git commit -m "[CI] Configuration: update code for ${{ matrix.source_code_platform }}"
-
-            MAX_RETRIES=10
-            RETRY_COUNT=0
-            
-            # 循环重试机制解决矩阵并发 Push 冲突
-            while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
-              git checkout ${{ github.ref_name }}
-              git fetch origin ${{ github.ref_name }}
-              git reset --hard origin/${{ github.ref_name }}
-              
-              # 合并当前的临时分支
-              # git merge temp-${{ matrix.source_code_platform }} --strategy-option theirs --no-edit
-              git merge temp-${{ matrix.source_code_platform }} --strategy-option theirs -m "[CI] Merge: temp-${{ matrix.source_code_platform }}"
-              
-              if git push origin ${{ github.ref_name }}; then
-                echo "Push successful!"
-                break
-              else
-                echo "Push failed due to concurrent update. Retrying in a few seconds..."
-                git reset --hard HEAD~1
-                RETRY_COUNT=$((RETRY_COUNT+1))
-                sleep $((RANDOM % 5 + 3)) # 随机等待 3-7 秒错开并发
-              fi
-            done
-            
-            if [ $RETRY_COUNT -eq $MAX_RETRIES ]; then
-              echo "Failed to push after $MAX_RETRIES attempts."
-              exit 100
-            fi
-
-            # 只删除本地临时分支
-            git branch -D temp-${{ matrix.source_code_platform }} || echo "Local temp branch not found"
-          else
-            echo "No changes to commit."
-          fi
 
       - name: Generate Source Packages
         working-directory: /workdir
@@ -241,11 +191,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
-
-      - name: Create temporary branch
-        run: |
-          git checkout -b temp-tag-gitlog
+          ref: ${{ github.sha }}
 
       - name: Download Git Log From Artifacts
         id : download_gitlog
@@ -283,47 +229,13 @@ jobs:
           tag_name: ${{ needs.job_init.outputs.output_release_tag }}
           body_path: release.txt
 
-      - name: Merge and push changes with "theirs" strategy
+      - name: Save source revisions in the fork
+        if: github.ref == 'refs/heads/main'
         run: |
-          git checkout temp-tag-gitlog
-          rm -rf release.txt
-          git add .
-
+          git add -- git_log
           if ! git diff --cached --quiet; then
-            git config user.name "smallprogram"
-            git config user.email "smallprogram@foxmail.com"
-            git commit -m "[CI] Git Log: update code"
-            
-            MAX_RETRIES=10
-            RETRY_COUNT=0
-            
-            while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
-              git checkout ${{ github.ref_name }}
-              git fetch origin ${{ github.ref_name }}
-              git reset --hard origin/${{ github.ref_name }}
-              
-              git merge temp-tag-gitlog --strategy-option theirs --no-edit
-              
-              if git push origin ${{ github.ref_name }}; then
-                echo "Push successful!"
-                break
-              else
-                echo "Push failed. Retrying..."
-                git reset --hard HEAD~1
-                RETRY_COUNT=$((RETRY_COUNT+1))
-                sleep $((RANDOM % 5 + 3))
-              fi
-            done
-            
-            if [ $RETRY_COUNT -eq $MAX_RETRIES ]; then
-              echo "Failed to push git log after $MAX_RETRIES attempts."
-              exit 100
-            fi
-            
-            # 只删除本地临时分支
-            git branch -D temp-tag-gitlog || echo "Local temp-tag-gitlog not found"
-          else
-            echo "No changes to commit."
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "[CI] Record source revisions"
+            git push origin HEAD:refs/heads/main || echo "::warning::Branch moved. Skipping log update."
           fi
 
   job_compile_and_upload:
@@ -340,7 +252,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.sha }}
 
       - name: Matrix Status
         id: matrix_status
@@ -386,7 +298,7 @@ jobs:
           DEBIAN_FRONTEND: noninteractive
         run: |
           sudo apt-get -qq update
-          sudo apt-get -qq install $(curl -fsSL https://github.com/${{ github.repository }}/raw/main/diy_script/${{ matrix.source_code_platform }}_dependence)
+          sudo apt-get -qq install $(cat "diy_script/${{ matrix.source_code_platform }}_dependence")
 
       - name: Initialization Directory
         working-directory: /workdir
@@ -440,12 +352,8 @@ jobs:
       - name: Load Configuration
         if: steps.matrix_status.outputs.status != 'success'
         run: |
-          source $GITHUB_WORKSPACE/compile_script/config_path.sh
-          config_path=$(Get_Config_Path "${{ matrix.source_code_platform }}" "${{ matrix.platform }}")
-          [ -e "$config_path" ] && cp -r "$config_path" openwrt/.config
           cd openwrt
-          make defconfig
-          
+          bash "$GITHUB_WORKSPACE/custom/configure.sh" "${{ matrix.source_code_platform }}" "${{ matrix.platform }}"
 
       - name: Git Restore Mtime (True SSoT) And DL Restore Time
         if: steps.matrix_status.outputs.status != 'success'
@@ -689,7 +597,11 @@ jobs:
         id: organize
         if: steps.compile.outcome == 'success' && env.UPLOAD_FIRMWARE == 'true' && steps.matrix_status.outputs.status != 'success' && !cancelled() 
         run: |
-          cd $GITHUB_WORKSPACE/openwrt/bin/targets/*/*
+          cd "$GITHUB_WORKSPACE/openwrt"
+          python3 "$GITHUB_WORKSPACE/custom/policy.py" check
+          python3 "$GITHUB_WORKSPACE/custom/policy.py" manifest
+          cp .config "bin/targets/x86/64/verified-${{ matrix.source_code_platform }}-X86.config"
+          cd "$GITHUB_WORKSPACE/openwrt/bin/targets/x86/64"
           mkdir -p feeds_packages
           firmware_path=$PWD
           cd $GITHUB_WORKSPACE/openwrt/bin/packages/*/
@@ -749,10 +661,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
-
-      - name: Pull the latest changes
-        run: git pull origin ${{ github.ref_name }}
+          ref: ${{ github.sha }}
 
       - name: Download Tags
         uses: actions/download-artifact@v8
