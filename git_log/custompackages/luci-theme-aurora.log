@@ -1,11 +1,25 @@
 <details> <summary> <b>luci-theme-aurora new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/eamonxg/luci-theme-aurora/compare/1e0488f3e521e965a18e6ee7735085f01dd07019...6b5d411e44a6c75a98d4d6ce88e7ed5e9c04ba9e)  
+#### [:mega: Full Changelog. ](https://github.com/eamonxg/luci-theme-aurora/compare/6b5d411e44a6c75a98d4d6ce88e7ed5e9c04ba9e...51068b540ab7b0f35b00c55ceaf6da3bfc4aa6a9)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
+51068b5|eamonxg|Sat Jan 2 22:23:33 2027 +0800|fix(ci): drop unsupported id feed locale and fix PR auto-labeler (#109)
+1a813b7|eamonxg|Sat Jan 2 22:07:20 2027 +0800|docs: fix OpenWrt feed build guides and harden CI feed guardrails (#108)
+02aeaf3|Eamon|Sat Jan 2 20:00:00 2027 +0800|docs: add monorepo READMEs, real-device benchmarks, changelogs, and skills
+ec7f67d|Eamon|Sat Jan 2 19:00:00 2027 +0800|feat(cloud): add signed OpenWrt feed, Themes Hub, and pinned SDK CI
+8964664|Eamon|Sat Jan 2 18:00:00 2027 +0800|feat: migrate themes and config to native CSS, zero-dep OKLCH, and hardened runtime
+9408e24|TomatoNuNu|Sun Nov 1 14:59:32 2026 +0800|fix(card): give the status port grid room on narrow screens (eamonxg/luci-theme-shadcn#14)
+cadb871|DearTanker|Sun Sep 20 14:22:21 2026 +0800|docs: document admin.css as the global patch
+bbe627e|LaiYueJi|Sat Jul 11 01:17:35 2026 +0800|i18n(zh_Hant): polish Traditional Chinese wording (eamonxg/luci-app-aurora-config#14)
+36ea313|Eamon|Sat Jan 2 08:00:00 2027 +0800|refactor: consolidate Aurora packages into openwrt-aurora monorepo
 6b5d411|Eamon|Fri Jan 1 01:09:40 2027 +0800|feat: switch default navigation layout to sidebar (#106)
+6f16edb|Eamon|Fri Jan 1 01:09:40 2027 +0800|feat: switch default navigation layout to sidebar (#106)
 e8aeebe|Eamon|Fri Jan 1 00:37:27 2027 +0800|feat: refresh theme brand logo and PWA icons
+6c92eab|Eamon|Fri Jan 1 00:37:27 2027 +0800|feat: refresh theme brand logo and PWA icons
 d297158|Eamon|Tue Dec 29 20:39:46 2026 +0800|fix: uncap tabular tooltips and fix global tooltip scale (#107)
+189c5a2|Eamon|Tue Dec 29 20:39:46 2026 +0800|fix: uncap tabular tooltips and fix global tooltip scale (#107)
+
+
 </details>

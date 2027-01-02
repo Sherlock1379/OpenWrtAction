@@ -1,25 +1,25 @@
 <details> <summary> <b>luci-theme-vantage new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/anothaDev/luci-theme-vantage/compare/22facc73377600736bf7053eac86a4d6d37b667e...8207273b748cdd47a1532b41246b682479a1c6cf)  
+#### [:mega: Full Changelog. ](https://github.com/anothaDev/luci-theme-vantage/compare/8207273b748cdd47a1532b41246b682479a1c6cf...4639f8b7b0d8d51e7861147f447f1ee360f0f7b4)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-8207273|Eldhose|Sat Jan 2 14:11:50 2027 +0530|Don't mark a newer client as an older device after legacy frames (#424)
-c086f51|anothaDev|Fri Jan 1 21:54:49 2027 +0200|Pin the Vantage 1.5.3 package checksums (#423)
-6d623aa|Eldhose|Sat Jan 2 01:02:49 2027 +0530|Keep the CPU temperature from showing a Wi-Fi chip's (#422)
-5acb19b|anothaDev|Fri Jan 1 21:09:08 2027 +0200|Prepare Vantage 1.5.3 (#421)
-c3dbc75|anothaDev|Fri Jan 1 20:58:45 2027 +0200|Tighten the updater, pairing and CI after two security reviews (#420)
-9f4ab96|Eldhose|Sat Jan 2 00:19:49 2027 +0530|Wait for Chromium's helpers before removing the E2E profile (#416)
-6626ee7|Eldhose|Sat Jan 2 00:10:17 2027 +0530|Count a client away for over five minutes as a new join (#415)
-0fcc257|anothaDev|Fri Jan 1 18:09:53 2027 +0100|Name IPv4 when an uplink provider sends only its IPv4 share (#414)
-64de3b4|anothaDev|Fri Jan 1 18:00:43 2027 +0100|Bring the roadmap up to date with 1.5.2 (#413)
-36d8b25|anothaDev|Fri Jan 1 15:18:46 2027 +0100|Read non-duplicate /sys/class/hwmon temperature sensors in luci.vantage thermal (#412)
-297ea7d|anothaDev|Fri Jan 1 15:18:41 2027 +0100|Isolate proxy paths in libuci plugin fixture and handle long TMPDIR (#411)
-5f54e14|anothaDev|Fri Jan 1 15:18:36 2027 +0100|Keep Wired count stable when a Wi-Fi client leaves a paired AP (#410)
-61d285b|Andrei|Fri Jan 1 16:18:32 2027 +0200|Theme: add a sidebar icon for Advanced Reboot (#408)
-a57525f|anothaDev|Wed Dec 30 08:07:34 2026 +0100|Pin the Vantage 1.5.2 package checksums (#405)
-fa901d9|anothaDev|Wed Dec 30 07:45:41 2026 +0100|Detect non-procd PassWall and PassWall 2 in luci.vantage proxies (#404)
+4639f8b|anothaDev|Sat Jan 2 19:28:49 2027 +0100|Pin the Vantage 1.6.0 package checksums
+9abba16|anothaDev|Sat Jan 2 18:57:54 2027 +0100|Prepare Vantage 1.6.0
+83e4f7a|anothaDev|Sat Jan 2 18:57:54 2027 +0100|Refresh the showcase and demo for 1.6
+2f669bd|anothaDev|Sat Jan 2 18:57:54 2027 +0100|Keep a forward's port whole in the firewall overview
+79557dd|anothaDev|Sat Jan 2 18:26:47 2027 +0100|Round what is pressed, keep what holds it crisp
+7e118c2|anothaDev|Sat Jan 2 18:26:47 2027 +0100|Centre Appearance on phones, and no bottom bar over the iOS keyboard
+470cd37|anothaDev|Sat Jan 2 18:26:36 2027 +0100|Glide the selection in Safari too
+9d20291|anothaDev|Sat Jan 2 15:40:08 2027 +0100|Tell colours with different meanings apart in five palettes
+5ed4977|anothaDev|Sat Jan 2 15:18:39 2027 +0100|Keep words readable and the focus visible in every palette
+d61a812|anothaDev|Sat Jan 2 15:12:47 2027 +0100|Give the updater the theme's cards and keep an off card readable
+5985b56|anothaDev|Sat Jan 2 16:40:51 2027 +0200|Add lit card edges, tighter corners and glass dialogs (#443)
+d83bf1c|anothaDev|Sat Jan 2 15:00:11 2027 +0100|Show the error count in the badge on tabs (#442)
+9c3608d|anothaDev|Sat Jan 2 15:00:11 2027 +0100|Find what the open page shows with Ctrl+K (#441)
+1a18887|anothaDev|Sat Jan 2 15:00:11 2027 +0100|Sum up the pending changes before they are applied (#440)
+40f4a11|anothaDev|Sat Jan 2 15:00:11 2027 +0100|Show how many connections each device has (#439)
 
 
 </details>

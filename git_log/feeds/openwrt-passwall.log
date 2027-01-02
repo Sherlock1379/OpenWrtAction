@@ -1,25 +1,10 @@
 <details> <summary> <b>openwrt-passwall new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall/compare/4458257edd9a5a2c9dd6b2997d1dccd171aa240e...743690dbc63fe012fd0b5ec7695bb7611770b9c7)  
+#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall/compare/743690dbc63fe012fd0b5ec7695bb7611770b9c7...ad9f5cf54a63bff6ceaacfc682dc5085f21652ef)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-743690db|lwbwrt|Sat Jan 2 16:20:48 2027 +0800|luci: keep drag handles at the end of action buttons
-e4585bc0|lwbwrt|Sat Jan 2 16:10:24 2027 +0800|luci: reorder navigation menus for better logical grouping
-5467d5d8|lwbwrt|Sat Jan 2 16:02:01 2027 +0800|luci: unify rule management pages
-fd368de4|lwbwrt|Sat Jan 2 14:33:32 2027 +0800|Revert "luci: improve language fallback when auto_lang is missing"
-d0861d61|lwbwrt|Sat Jan 2 14:18:03 2027 +0800|luci: simplify reload leak protection and drop failed TPROXY traffic
-137ddd0d|lwbwrt|Sat Jan 2 13:41:00 2027 +0800|luci: update User-Agent presets for Xray and sing-box
-9ea689d8|lwbwrt|Sat Jan 2 13:34:33 2027 +0800|luci: xray: fix VLESS flow, REALITY settings and User-Agent handling
-16e92a93|lwbwrt|Sat Jan 2 01:25:39 2027 +0800|luci: xray: prioritize balancer loopback rules over shunt rules
-ee51e631|lwbwrt|Sat Jan 2 01:04:45 2027 +0800|luci: avoid DNS blocking for conditional blackhole rules
-be3a5e50|lwbwrt|Sat Jan 2 00:24:33 2027 +0800|luci: fix shunt rule validation for Xray and sing-box
-5497f6c0|David Mandy|Sat Jan 2 00:05:09 2027 +0800|ci: optimize code Optimize OpenWrt SDK download speeds and add support for executing custom scripts.
-8509b4e0|lwbwrt|Fri Jan 1 23:16:04 2027 +0800|luci: improve XHTTP support
-ef6d26b8|lwbwrt|Fri Jan 1 21:56:31 2027 +0800|luci: add tabs to advanced settings
-62bb4ac7|lwbwrt|Fri Jan 1 13:41:50 2027 +0800|luci: fix inconsistent indentation in rule update logs
-a5fafeca|lwbwrt|Fri Jan 1 12:20:02 2027 +0800|firewall: preserve Tailscale mark bits in transparent proxy rules
-
-
+ad9f5cf5|David Mandy|Sun Jan 3 01:25:29 2027 +0800|ci: Change the SDK from a snapshot version to a stable version. Due to download speed limitations imposed on OpenWrt snapshot SDKs, the `gh-action-sdk` process frequently hangs or stalls when attempting to fetch these images. I attempted to resolve this by implementing multi-mirror support with resume-from-checkpoint functionality, but this proved ineffective. Consequently, I have switched to using the latest stable SDK version to prevent this issue from occurring. While this change does not guarantee optimal download speeds for stable SDK versions in the future, it is the best solution I have been able to devise at this time. Please ensure that the CI configuration is updated promptly whenever a new stable SDK version is released.
+854a439e|lwbwrt|Sat Jan 2 20:03:17 2027 +0800|luci: sing-box: simplify AnyTLS outbound configuration
 </details>

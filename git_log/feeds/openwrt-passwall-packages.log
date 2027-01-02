@@ -1,25 +1,9 @@
 <details> <summary> <b>openwrt-passwall-packages new commit log :rocket: </b> </summary>
 
-#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall-packages/compare/41ad6296c9fc754d91d9859bed47f266241934b1...8a9b42cafb12e6aea5df2d946cd04509628627ff)  
+#### [:mega: Full Changelog. ](https://github.com/Openwrt-Passwall/openwrt-passwall-packages/compare/8a9b42cafb12e6aea5df2d946cd04509628627ff...aded6cedbc1bf65d9b2010d23615054388d98bb7)  
 :heavy_exclamation_mark: The list displays only the latest 15 commit logs.  
 
 SHA|Author|Date|Message
 -|-|-|-
-8a9b42c|David Mandy|Sat Jan 2 15:58:14 2027 +0800|smartdns: sync code
-59e3e26|David Mandy|Sat Jan 2 15:52:19 2027 +0800|v2ray-geosite: update to 202701012203 (#826)
-e641882|David Mandy|Sat Jan 2 15:51:43 2027 +0800|smartdns: update to 48.5.20270101 (#824)
-f0092be|David Mandy|Sat Jan 2 15:49:53 2027 +0800|smartdns: sync code
-b0cd511|David Mandy|Sat Jan 2 15:12:33 2027 +0800|shadowsocks-rust: update to 1.25.0 (#823)
-3e22454|David Mandy|Sat Jan 2 15:12:16 2027 +0800|shadow-tls: update to 0.2.25 (#822)
-5215678|David Mandy|Sat Jan 2 15:08:22 2027 +0800|ci: add rust vendor auto update and rust offline cargo builds (#821)
-bf4b51f|David Mandy|Sat Jan 2 15:01:29 2027 +0800|hysteria: update to 2.14.2 (#817)
-3dbd5ed|David Mandy|Sat Jan 2 00:14:27 2027 +0800|ci: optimize code
-e44861a|David Mandy|Thu Dec 31 23:42:19 2026 +0800|ci: optimize code Compile using the OpenWrt 25.12 SNAPSHOT branch. Reduce the occurrence of timeout issues.
-d4699b5|David Mandy|Thu Dec 31 20:16:49 2026 +0800|sing-box: update to 1.14.13 (#814)
-05575ea|David Mandy|Thu Dec 31 12:59:17 2026 +0800|smartdns: update to 48.5.20261230 (#812)
-565cdf1|David Mandy|Thu Dec 31 12:58:00 2026 +0800|xray-core: update to 26.12.31 (#813)
-35e418b|David Mandy|Thu Dec 31 12:34:10 2026 +0800|ci: support smartdns prerelease update
-e77c171|David Mandy|Thu Dec 31 10:07:38 2026 +0800|v2ray-geosite: update to 202612302203 (#808)
-
-
+aded6ce|David Mandy|Sun Jan 3 01:25:28 2027 +0800|ci: Change the SDK from a snapshot version to a stable version. Due to download speed limitations imposed on OpenWrt snapshot SDKs, the `gh-action-sdk` process frequently hangs or stalls when attempting to fetch these images. I attempted to resolve this by implementing multi-mirror support with resume-from-checkpoint functionality, but this proved ineffective. Consequently, I have switched to using the latest stable SDK version to prevent this issue from occurring. While this change does not guarantee optimal download speeds for stable SDK versions in the future, it is the best solution I have been able to devise at this time. Please ensure that the CI configuration is updated promptly whenever a new stable SDK version is released.
 </details>
