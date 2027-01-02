@@ -11,6 +11,9 @@
 name: Build_Multi_Platform(V6)
 
 on:
+  push:
+    branches: [main]
+    paths: ['custom/firmware.json', 'custom/build-request']
   repository_dispatch:
     types: [openwrt_source_update_v6]
   workflow_dispatch:
@@ -36,8 +39,13 @@ env:
   UPLOAD_ARTIFACT: true
   UPLOAD_RELEASE: true
 
+concurrency:
+  group: x86-firmware
+  cancel-in-progress: false
+
 jobs:
-  job_init: 
+  job_init:
+    if: github.repository == 'Sherlock1379/OpenWrtAction'
     runs-on: ubuntu-latest
     name: Init
     outputs:
@@ -692,13 +700,6 @@ jobs:
           find . -maxdepth 1 -type f ! -name '*-*-*' ! -name '*.zip' -exec zip buildinfo_${{ matrix.source_code_platform }}_${{ matrix.platform }}.zip {} +
           find . -mindepth 1 ! \( -name '*-*-*' -o -name '*.zip' \) -exec rm -rf {} +
 
-          if [[ "${{ matrix.source_code_platform }}" == "lede" ]]; then
-              for file in openwrt-*; do
-                  if [[ -f "$file" ]]; then
-                      mv "$file" "${file/openwrt-/lede-}"
-                  fi
-              done
-          fi
 
           echo "FIRMWARE=$firmware_path" >> $GITHUB_OUTPUT
 
